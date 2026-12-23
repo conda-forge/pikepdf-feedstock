@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: pikepdf
-  version: "10.18.5"
+  version: "10.18.6"
 
 package:
   name: ${{ name|lower }}
@@ -10,7 +10,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
-  sha256: 748c9371412034c9b1c3f4306014c7e2b95582b724d2f8ff05a0e2c848d05681
+  sha256: e7a26433b81d78918864da525d5fada8d53f3dc564cdfa0f39b3acafa42fd821
 
 build:
   number: 0
