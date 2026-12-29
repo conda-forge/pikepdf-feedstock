@@ -18,6 +18,7 @@ build:
     env:
       CMAKE_GENERATOR: Ninja
     content:
+      # PIKEPDF_RUST=ON: fail instead of silently leaving out the built-in JBIG2 decoder
       - if: win
         then:
           - set CMAKE_GENERATOR_PLATFORM=
@@ -29,15 +30,16 @@ build:
           # CMake >=4.4.5 FindPython can't locate free-threaded (cp314t) headers when
           # cross-compiling with CMP0190=OLD; let it query the crossenv interpreter instead.
           # https://github.com/conda-forge/conda-forge.github.io/issues/2901
-          - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation -Ccmake.define.CMAKE_POLICY_DEFAULT_CMP0190=NEW -Ccmake.define.CMAKE_CROSSCOMPILING_EMULATOR=/usr/bin/env
+          - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation -Ccmake.define.CMAKE_POLICY_DEFAULT_CMP0190=NEW -Ccmake.define.CMAKE_CROSSCOMPILING_EMULATOR=/usr/bin/env -Ccmake.define.PIKEPDF_RUST=ON
         else:
-          - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+          - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation -Ccmake.define.PIKEPDF_RUST=ON
 
 requirements:
   build:
     - ${{ stdlib("c") }}
     - ${{ compiler("c") }}
     - ${{ compiler("cxx") }}
+    - ${{ compiler("rust") }}
     - cmake
     - ninja
     - if: build_platform != target_platform
@@ -72,10 +74,15 @@ tests:
     requirements:
       run:
         - python
+  - script: run_test.py
 
 about:
   license: MPL-2.0
-  license_file: LICENSE.txt
+  license_file:
+    - LICENSE.txt
+    # statically linked into _core
+    - third-party-licenses/hayro.txt
+    - third-party-licenses/rust-std.txt
   summary: A Python library for reading and writing PDF, powered by qpdf
   homepage: https://github.com/pikepdf/pikepdf
   repository: https://github.com/pikepdf/pikepdf
