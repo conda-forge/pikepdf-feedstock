@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: pikepdf
-  version: "10.20.1"
+  version: "10.21.0"
 
 package:
   name: ${{ name|lower }}
@@ -10,7 +10,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
-  sha256: 32b48c5a7b6b4ef62f85037762e8190546a3b8e7172a6aea50d655896ab8eaba
+  sha256: 174153d629dcc51951b3fe459bf709e4f332cb18a363122631c6731cd0fe6640
 
 build:
   number: 0
@@ -55,7 +55,7 @@ requirements:
     - qpdf >=12.4.2
   run:
     - python
-    - pillow >=10.0.1
+    - pillow >=13.0.0
     - lxml >=4.8
     - packaging
     # pdfa extra
